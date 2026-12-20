@@ -7,6 +7,40 @@ interface SubmitIsPetName {
     onChangeName: (name: string) => void;
 }
 
+enum Action {
+    EAT =  "EAT",
+    PLAY = "PLAY",
+    SLEEP = "SLEEP",
+}
+
+enum PetMood {
+    HAPPY = "HAPPY",
+    EXCITED = "EXCITED",
+    CONTENT = "CONTENT",
+    SAD = "SAD",
+    TIRED = "TIRED",
+    SICK = "SICK",
+    HUNGRY = "HUNGRY",
+}
+
+
+
+const MOOD_EMOJI: Record<PetMood, string> = {
+    [PetMood.HAPPY]: "😊",
+    [PetMood.EXCITED]: "🤩",
+    [PetMood.CONTENT]: "😌",
+    [PetMood.SAD]: "😢",
+    [PetMood.TIRED]: "😴",
+    [PetMood.SICK]: "🤒",
+    [PetMood.HUNGRY]: "🍖",
+};
+
+interface Pet {
+    hunger: number,
+    happiness: number,
+    energy: number
+}
+
 // 1st view
 export const SubmitPetname = ({ onSubmit, name, onChangeName }: SubmitIsPetName) => {
 
@@ -30,13 +64,19 @@ export const SubmitPetname = ({ onSubmit, name, onChangeName }: SubmitIsPetName)
 }
 
 // 2nd view
-export const PetStats = () => {
+export const PetStats = ({ petName }: {petName: string}) => {
+    const [petStat, setPetStat] = useState({
+        hunger: 0,
+        happiness: 100,
+        energy: 100
+    });
+
     return (
         <div>
             <section className="base-container game-container">
                 <div className="pet-screen">
                     <div className="pet-sprite"></div>
-                    <div className="pet-name"></div>
+                    <div className="pet-name">{petName}</div>
                 </div>
                 <div className="pet-buttons">
                     <button id="eat-action" className="pet-button pet-buttons-left">
@@ -90,9 +130,9 @@ export const PetStats = () => {
             </section>
             <section className="base-container info-panel">
                 <div id="hud">
-                    <p id="pet-species"></p>
+                    <p id="pet-species">Species: Cat</p>
                     <p id="pet-fact">
-                        <b>Pet Fact: </b>
+                        <b>Pet Fact: </b> The smallest wildcat today is the Black-footed cat
                     </p>
                 </div>
             </section>
@@ -119,7 +159,7 @@ const PetGame = () => {
                         onChangeName={setPetName}
                     />
                 ) : (
-                    <PetStats />
+                    <PetStats petName={petName} />
                 )
             }
         </div>
