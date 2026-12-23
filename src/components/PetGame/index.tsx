@@ -23,8 +23,6 @@ enum PetMood {
     HUNGRY = "HUNGRY",
 }
 
-
-
 const MOOD_EMOJI: Record<PetMood, string> = {
     [PetMood.HAPPY]: "😊",
     [PetMood.EXCITED]: "🤩",
