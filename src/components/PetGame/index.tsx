@@ -95,7 +95,7 @@ export const PetStats = ({ petName }: {petName: string}) => {
                             <span className="stat-icon">🍽️</span>
                             <span className="stat-name">Hunger</span>
                         </div>
-                        <span className="stat-value">100%</span>
+                        <span className="stat-value">{petStat.hunger}%</span>
                     </div>
                     <div className="stat-progress">
                         <div className="stat-fill low w-full"></div>
@@ -104,10 +104,10 @@ export const PetStats = ({ petName }: {petName: string}) => {
                  <div className="stat-bar stat">
                      <div className="stat-header">
                         <div className="stat-label">
-                            <span className="stat-icon">🍽️</span>
-                            <span className="stat-name">Hunger</span>
+                            <span className="stat-icon">⚡</span>
+                            <span className="stat-name">Energy</span>
                         </div>
-                        <span className="stat-value">100%</span>
+                        <span className="stat-value">{petStat.energy}%</span>
                     </div>
                     <div className="stat-progress">
                         <div className="stat-fill low w-full"></div>
@@ -116,10 +116,10 @@ export const PetStats = ({ petName }: {petName: string}) => {
                   <div className="stat-bar stat">
                      <div className="stat-header">
                         <div className="stat-label">
-                            <span className="stat-icon">🍽️</span>
-                            <span className="stat-name">Hunger</span>
+                            <span className="stat-icon">🎈</span>
+                            <span className="stat-name">Happiness</span>
                         </div>
-                        <span className="stat-value">100%</span>
+                        <span className="stat-value">{petStat.happiness}%</span>
                     </div>
                     <div className="stat-progress">
                         <div className="stat-fill low w-full"></div>
